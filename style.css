@@ -2174,3 +2174,22 @@ body {
 #addMessage {
     margin-bottom: 5px;
 }
+
+.xp-lock {
+    display: inline-flex;
+    vertical-align: -2px;
+}
+
+@media (max-width: 431px) {
+    .xp-item {
+        width: 100%;
+        min-width: 0;
+        max-width: 391px;
+    }
+
+    .xp-phone,
+    .xp-reply-form {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

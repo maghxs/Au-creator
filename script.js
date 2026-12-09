@@ -118,6 +118,20 @@ backButton.addEventListener("click", function () {
 
 });
 
+function mostrarEnPantalla(elemento) {
+    const { top, bottom, height } = elemento.getBoundingClientRect();
+    const altoVentana = document.documentElement.clientHeight;
+
+    if (top >= 0 && bottom <= altoVentana) return;
+
+    elemento.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "instant"
+            : "smooth",
+        block: height > altoVentana ? "start" : "nearest",
+        inline: "nearest"
+    });
+}
 
 function renderIcono(icono, elemento) {
 
@@ -2208,6 +2222,9 @@ tweetDateSwitch.querySelectorAll("button").forEach(function (boton) {
         tweetDateMode = boton.dataset.value;
         tweetDateInput.style.display =
             tweetDateMode === "personalizada" ? "block" : "none";
+        if (tweetDateMode === "personalizada") {
+            mostrarEnPantalla(tweetDateInput);
+        }
     });
 });
 
@@ -2334,6 +2351,18 @@ xTweetThemeSwitch.querySelectorAll("button").forEach(function (boton) {
     });
 });
 
+function xpNombre(personaje) {
+    const imagenCandado = tweetTheme === "light"
+        ? "images/candado.png"
+        : "images/candado-blacktheme.png";
+
+    const candado = personaje.privateAccount === "privada"
+        ? ` <img class="xp-lock" src="${imagenCandado}" alt="Cuenta privada" width="14" height="14">`
+        : "";
+
+    return `<strong class="xp-name">${esc(personaje.name || "Sin nombre")}${candado}</strong>`;
+}
+
 function formatoHandle(personaje) {
     const h = personaje.handle || "@usuario";
     return h.startsWith("@") ? h : "@" + h;
@@ -2377,7 +2406,7 @@ const XP_STATUS_BAR = `
 `;
 
 
-function renderTweets() {
+function renderTweets(tweetParaMostrar) {
 
     const tweetsList = document.getElementById("tweetsList");
 
@@ -2427,7 +2456,7 @@ function renderTweets() {
                 <img class="xp-avatar" src="${character.avatar || ""}" alt="">
 
                 <div class="xp-author-info">
-                    <strong class="xp-name">${esc(character.name || "Sin nombre")}</strong>
+                    ${xpNombre(character)}
                     <span class="xp-handle">${esc(formatoHandle(character))}</span>
                 </div>
 
@@ -2478,10 +2507,12 @@ function renderTweets() {
         card.querySelector('[data-accion="reply"]').addEventListener("click", function () {
             if (formulariosAbiertos.has(tweet)) {
                 formulariosAbiertos.delete(tweet);
-            } else {
-                formulariosAbiertos.add(tweet);
+                renderTweets();
+                return;
             }
-            renderTweets();
+
+            formulariosAbiertos.add(tweet);
+            renderTweets(tweet);
         });
 
         card.querySelector('[data-accion="repost"]').addEventListener("click", function () {
@@ -2522,7 +2553,7 @@ function renderTweets() {
                 <div class="xp-reply-main">
 
                     <div class="xp-reply-top">
-                        <strong class="xp-name">${esc(autor.name || "Sin nombre")}</strong>
+                        ${xpNombre(autor)}
                         <span class="xp-handle">${esc(formatoHandle(autor))}</span>
                         <span class="xp-handle">·</span>
                         ${ed("time", r.time || "1 h", "xp-handle")}
@@ -2665,6 +2696,14 @@ function renderTweets() {
         }
 
         tweetsList.appendChild(item);
+
+        if (tweet === tweetParaMostrar) {
+            const formulario = item.querySelector(".xp-reply-form");
+
+            if (formulario) {
+                requestAnimationFrame(() => mostrarEnPantalla(formulario));
+            }
+        }
     });
 }
 
