@@ -265,7 +265,7 @@ activarSwitch(
                 : "none";
 
         customTime.style.display =
-            valor === "hoy"
+            valor !== "personalizada"
                 ? "block"
                 : "none";
 
@@ -350,7 +350,7 @@ function actualizarFecha() {
 
     } else {
 
-        dia = "Hoy";
+        dia = modoFecha === "ayer" ? "Ayer" : "Hoy";
 
         texto =
             customTime.value
@@ -860,7 +860,78 @@ addImagen.addEventListener(
     }
 );
 
+const addDateLabel = document.getElementById("addDateLabel");
+const dateLabelForm = document.getElementById("dateLabelForm");
+const dateLabelInput = document.getElementById("dateLabelInput");
+const yesterdayDateLabel = document.getElementById("yesterdayDateLabel");
 
+function valorFechaLocal(fecha) {
+    const anio = fecha.getFullYear();
+    const mes = String(fecha.getMonth() + 1).padStart(2, "0");
+    const dia = String(fecha.getDate()).padStart(2, "0");
+
+    return `${anio}-${mes}-${dia}`;
+}
+
+addDateLabel.addEventListener("click", function () {
+    const abrir = dateLabelForm.hidden;
+    dateLabelForm.hidden = !abrir;
+    addDateLabel.setAttribute("aria-expanded", String(abrir));
+
+    if (abrir) {
+        if (!dateLabelInput.value) {
+            const ahora = new Date();
+            const hora = ahora.toTimeString().slice(0, 5);
+            dateLabelInput.value = `${valorFechaLocal(ahora)}T${hora}`;
+        }
+
+        dateLabelForm.scrollIntoView({ block: "nearest" });
+    }
+});
+
+yesterdayDateLabel.addEventListener("click", function () {
+    const ayer = new Date();
+    ayer.setDate(ayer.getDate() - 1);
+
+    const hora = dateLabelInput.value.split("T")[1] || "12:00";
+    dateLabelInput.value = `${valorFechaLocal(ayer)}T${hora}`;
+});
+
+dateLabelForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const valor = dateLabelInput.value;
+    if (!valor) return;
+
+    const [fechaElegida, hora] = valor.split("T");
+    const hoy = new Date();
+    const ayer = new Date(hoy);
+    ayer.setDate(ayer.getDate() - 1);
+
+    let dia;
+
+    if (fechaElegida === valorFechaLocal(hoy)) {
+        dia = "Hoy";
+    } else if (fechaElegida === valorFechaLocal(ayer)) {
+        dia = "Ayer";
+    } else {
+        dia = new Intl.DateTimeFormat("es-PE", {
+            day: "numeric",
+            month: "short"
+        }).format(new Date(valor));
+    }
+
+    mensajes.push({
+        tipo: "fecha",
+        dia,
+        hora: hora.slice(0, 5)
+    });
+
+    dateLabelForm.reset();
+    dateLabelForm.hidden = true;
+    addDateLabel.setAttribute("aria-expanded", "false");
+    mostrarMensajes();
+});
 
 function elegirFotoMensaje(
     participante = null
@@ -1222,7 +1293,7 @@ function mostrarMensajes() {
 
 
     container
-        .querySelectorAll(".message")
+        .querySelectorAll(".message, .conversation-date-label")
         .forEach(
             m => m.remove()
         );
@@ -1257,6 +1328,22 @@ function mostrarMensajes() {
 
     mensajes.forEach(
         function (m, i) {
+
+            if (m.tipo === "fecha") {
+                const etiqueta = document.createElement("div");
+                etiqueta.className = "conversation-start conversation-date-label";
+
+                const texto = document.createElement("span");
+                const dia = document.createElement("strong");
+                dia.textContent = m.dia;
+
+                texto.append(dia, " " + m.hora);
+                etiqueta.appendChild(texto);
+
+                container.insertBefore(etiqueta, status);
+                return;
+            }
+
 
             const anterior =
                 mensajes[i - 1];

@@ -142,11 +142,23 @@
                             <label class="option-label">Fecha</label>
                             <div class="segmented" id="dateSwitch">
                                 <button data-value="hoy" class="active">Hoy</button>
+                                <button type="button" data-value="ayer">Ayer</button>
                                 <button data-value="personalizada">Personalizada</button>
                             </div>
                             <input type="time" id="customTime">
                             <input type="datetime-local" id="customDate">
                         </div>
+
+                        <button type="button" id="addDateLabel" aria-controls="dateLabelForm" aria-expanded="false">
+                            + Añadir fecha y hora
+                        </button>
+
+                        <form id="dateLabelForm" class="option-group" hidden>
+                            <label for="dateLabelInput">Fecha y hora de la etiqueta</label>
+                            <input type="datetime-local" id="dateLabelInput" required>
+                            <button type="button" id="yesterdayDateLabel">Ayer</button>
+                            <button type="submit">Añadir al chat</button>
+                        </form>
 
                         <div class="option-group">
                             <label class="option-label">Barra "iMessage"</label>

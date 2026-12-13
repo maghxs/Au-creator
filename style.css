@@ -2193,3 +2193,133 @@ body {
         box-sizing: border-box;
     }
 }
+
+#imessageCreator {
+    --fecha-fondo: #262626;
+    --fecha-borde: #3a3a3c;
+    --fecha-texto: #f2f2f7;
+    --fecha-secundario: #c7c7cc;
+    --fecha-verde: #1be755;
+}
+
+#dateSwitch {
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--fecha-borde);
+    background: var(--fecha-fondo);
+}
+
+#dateSwitch button {
+    min-height: 36px;
+    border: 0;
+    color: var(--fecha-secundario);
+    cursor: pointer;
+}
+
+#dateSwitch button.active {
+    background: var(--fecha-verde);
+    color: #102416;
+    font-weight: 600;
+}
+
+#imessageCreator #customTime,
+#imessageCreator #customDate,
+#dateLabelInput {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    border: 1px solid var(--fecha-borde);
+    border-radius: 10px;
+    background: var(--fecha-fondo);
+    color: var(--fecha-texto);
+    color-scheme: dark;
+    font: inherit;
+    font-size: 16px;
+}
+
+#addDateLabel {
+    margin-top: 12px;
+    min-height: 42px;
+    border: 1px solid #3c5d45;
+    border-radius: 10px;
+    background: #233329;
+    color: #baf6c9;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#addDateLabel:hover,
+#addDateLabel[aria-expanded="true"] {
+    background: #2b4032;
+}
+
+#dateLabelForm {
+    margin: 8px 0 0;
+    padding: 12px;
+    border: 1px solid var(--fecha-borde);
+    border-radius: 12px;
+    background: #202020;
+}
+
+#dateLabelForm:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 8px;
+}
+
+#dateLabelForm label,
+#dateLabelInput {
+    grid-column: 1 / -1;
+}
+
+#dateLabelForm label {
+    color: var(--fecha-secundario);
+    font-size: 13px;
+}
+
+#dateLabelForm button {
+    min-height: 40px;
+    padding: 8px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#yesterdayDateLabel {
+    border-color: var(--fecha-borde) !important;
+    background: #303030;
+    color: var(--fecha-texto);
+}
+
+#yesterdayDateLabel:hover {
+    background: #3a3a3c;
+}
+
+#dateLabelForm button[type="submit"] {
+    background: var(--fecha-verde);
+    color: #102416;
+}
+
+#dateLabelForm button[type="submit"]:hover {
+    background: #47ed75;
+}
+
+#dateSwitch button:focus-visible,
+#addDateLabel:focus-visible,
+#dateLabelForm :focus-visible,
+#imessageCreator #customTime:focus-visible,
+#imessageCreator #customDate:focus-visible {
+    outline: 2px solid var(--fecha-verde);
+    outline-offset: 2px;
+}
+
+#addDateLabel[aria-expanded="false"],
+#dateLabelForm {
+    margin-bottom: 16px;
+}
