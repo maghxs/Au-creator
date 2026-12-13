@@ -1593,7 +1593,34 @@ function comprobarGrupo() {
 
 }
 
+document.getElementById("newConversation").addEventListener("click", function () {
+    const hayConversacion = mensajes.length > 0 || participantes.length > 0;
 
+    if (hayConversacion && !confirm("¿Empezar de cero? Se borrará la conversación actual.")) {
+        return;
+    }
+
+    mensajes = [];
+    participantes = [];
+    siguienteId = 1;
+
+    groupName.value = "";
+    customDate.value = "";
+    customTime.value = "";
+    unreadInput.value = unreadInput.defaultValue;
+    unreadInput.dispatchEvent(new Event("input"));
+    dateSwitch.querySelector('[data-value="hoy"]').click();
+
+    dateLabelForm.reset();
+    dateLabelForm.hidden = true;
+    addDateLabel.setAttribute("aria-expanded", "false");
+
+    cerrarMenu();
+    mostrarParticipantes();
+    actualizarEncabezado();
+    mostrarMensajes();
+    comprobarGrupo();
+});
 
 saveScreenshot.addEventListener(
     "click",

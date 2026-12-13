@@ -2323,3 +2323,37 @@ body {
 #dateLabelForm {
     margin-bottom: 16px;
 }
+
+.imessage-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.imessage-toolbar #saveScreenshot {
+    margin-bottom: 0;
+}
+
+#newConversation {
+    min-height: 42px;
+    padding: 10px 15px;
+    border: 1px solid #3c5d45;
+    border-radius: 10px;
+    background: #233329;
+    color: #baf6c9;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#newConversation:hover {
+    background: #2b4032;
+}
+
+#newConversation:focus-visible {
+    outline: 2px solid #1be755;
+    outline-offset: 2px;
+}
